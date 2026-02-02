@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>إحصائيات القبول</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h2>📊 إحصائيات القبول</h2>
+
+    <!-- جدول مرتب للأرقام -->
+    <table>
+        <thead>
+            <tr>
+                <th>الحالة</th>
+                <th>العدد</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>مقبول ✅</td>
+                <td>{{ accepted_count }}</td>
+            </tr>
+            <tr>
+                <td>مرفوض ❌</td>
+                <td>{{ rejected_count }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- الرسم البياني -->
+    <div style="width: 400px; margin: 30px auto;">
+        <canvas id="statusChart"></canvas>
+    </div>
+
+    <script>
+        var ctx = document.getElementById('statusChart').getContext('2d');
+        var chart = new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: ['مقبول', 'مرفوض'],
+                datasets: [{
+                    data: [{{ accepted_count }}, {{ rejected_count }}],
+                    backgroundColor: ['#2ecc71', '#e74c3c']
+                }]
+            },
+            options: {
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            font: {
+                                size: 14
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+
+    <a href="/">🔙 رجوع</a>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>محرك بحث الطلاب</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="search-page">
+    <div class="container">
+        <h1 class="title">🔎 محرك بحث نتائج جامعة صنعاء</h1>
+        <p class="subtitle">ابحث عن اسم الطالب لمعرفة تفاصيل القبول</p>
+        
+        <form method="POST" class="search-box">
+            <input type="text" name="query" placeholder="اكتب اسم الطالب هنا">
+            <button type="submit">بحث</button>
+        </form>
+        
+        <div class="links">
+            <a href="/stats" class="stats-link">📊 عرض الإحصائيات</a>
+            <a href="https://results.su.edu.ye/results/search?q=search&year=aHk5TlpxYVZlQkpCdGRFd1A1cThNUT09&for_high_studies=0&faculty=ZHE5UjBRN3hPWmJrRW1od3pCQ1EvRmhKckZXc1hURkRHWTBicmlCTFFiWT0&major=SUg1SmZhVEtwbi82MlBrMFEwdW5aUT09&system=cGF2S2t3UkNtemdzT3ZGbVlSSzVxZz09&gendar=0" target="_blank" class="official-link">
+                🌐 فتح الموقع الرسمي للنتائج
+            </a>
+        </div>
+    </div>
+</body>
+</html>

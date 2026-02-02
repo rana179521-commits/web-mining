@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>نتائج البحث</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2>نتائج البحث عن: {{ query }}</h2>
+    {% if results %}
+        <table>
+            <thead>
+                <tr>
+                    <th>الترتيب</th>
+                    <th>رقم دخول</th>
+                    <th>رقم التنسيق</th>
+                    <th>الاسم</th>
+                    <th>معدل الثانوية</th>
+                    <th>مجموع الدرجات</th>
+                    <th>النسبة من الثانوية</th>
+                    <th>النسبة من الاختبار</th>
+                    <th>النتيجة النهائية</th>
+                    <th>الحضور</th>
+                    <th>الحالة</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in results %}
+                <tr>
+                    <td>{{ r['rank'] }}</td>
+                    <td>{{ r['exam_id'] }}</td>
+                    <td>{{ r['coord_id'] }}</td>
+                    <td>{{ r['name'] }}</td>
+                    <td>{{ r['highschool_avg'] }}</td>
+                    <td>{{ r['total_score'] }}</td>
+                    <td>{{ r['hs_percent'] }}</td>
+                    <td>{{ r['exam_percent'] }}</td>
+                    <td>{{ r['final_result'] }}</td>
+                    <td>{{ r['attendance'] }}</td>
+                    <td>{{ r['status'] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>❌ لا توجد نتائج مطابقة</p>
+    {% endif %}
+    <a href="/">🔙 رجوع</a>
+</body>
+</html>
